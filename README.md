@@ -1,4 +1,13 @@
-# AlphaFold History 批量预览
+# AlphaFold Server 批量工具
+
+本仓库提供两个可以独立使用的工具：
+
+- **[批量 JSON 生成器](batch_json/README.md)**：从 FASTA 离线生成蛋白–蛋白或蛋白–启动子 DNA 的输入 JSON，无需第三方 Python 包。
+- **Chrome 扩展**：在 AlphaFold Server History 中预览选中的草稿或任务。已有 JSON 的用户可直接使用扩展，无需运行 Python。
+
+从 FASTA 开始时：**生成 JSON → 官网 Upload JSON 导入草稿 → 在 History 中核对任务**。生成器不上传序列、不运行预测。
+
+## Chrome 扩展：批量预览
 
 Chrome 扩展。把 AlphaFold Server History 中选中的已保存草稿和已完成任务分别打开到独立标签页。默认只预览；草稿走 `Open draft`，已完成任务走 `Clone and reuse`。核对任务名及 `Seed: Auto` 才标记为已预览。只有手动启用并点击「一键提交」，才会点击官网的提交按钮。
 
@@ -29,6 +38,6 @@ Chrome 扩展。把 AlphaFold Server History 中选中的已保存草稿和已�
 - 清空仅清空扩展清单，不会关闭标签、删除或修改官网草稿。扩展不复制分子序列，不保存清单到磁盘，不访问其他域名；它通过官网原有的 History 搜索框定位草稿。
 - 官网 FAQ 标注每天可正式运行 30 项，实际剩余额度以账号页面显示为准。开多个预览不会提高额度。官网 `Upload JSON` 一次可导入最多 100 项，但只生成草稿。[官网 FAQ](https://alphafoldserver.com/fold/5825a3e4ed760d3a?golgi=true) · [EMBL-EBI 预览指南](https://www.ebi.ac.uk/training/online/courses/alphafold/alphafold-3-and-alphafold-server/alphafold-server-your-gateway-to-alphafold-3/advanced-features-of-alphafold-server/)
 
-## 本地测试
+## 扩展本地测试
 
 在仓库根目录运行 `node --test tests/preview.test.cjs`。测试使用独立的无头 Chrome 和本地模拟页面，验证提交的点击、回执和停止行为，不登录官网、不发送预测任务。若浏览器不在默认路径，可通过 `BROWSER_EXE` 指定；也可用浏览器打开 `tests/fixture.html` 查看测试结果。
