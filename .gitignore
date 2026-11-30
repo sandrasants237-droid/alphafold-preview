@@ -1,0 +1,9 @@
+__pycache__/
+/work/
+*.fa
+*.faa
+*.fna
+*.fasta
+!batch_json/examples/*.fasta
+jobs_*.json
+jobs.tsv
